@@ -1,0 +1,25 @@
+/* reset.css: zera diferenças entre navegadores para começarmos do mesmo ponto */
+
+/* border-box: padding e borda ficam DENTRO da largura do elemento (facilita contas de tamanho) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select {
+  font: inherit;
+}

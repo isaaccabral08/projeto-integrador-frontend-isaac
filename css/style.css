@@ -1,0 +1,254 @@
+/* style.css - ScoutData */
+
+/* VARIÁVEIS: mude uma cor aqui e o site inteiro muda */
+:root {
+  --fundo: #f3f6f4;
+  --branco: #ffffff;
+  --texto: #15231c;
+  --suave: #566860;
+  --verde: #0f7a43;
+  --verde-claro: #e0f2e8;
+  --ouro: #d99a0b;
+  --linha: #d5ded8;
+  --espaco: 1rem;
+  --raio: 0.75rem;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* TAMANHOS DE FONTE: tudo em rem (não em px). rem acompanha o tamanho de letra
+   que a pessoa escolheu no navegador, o que ajuda quem precisa de letra maior. */
+body {
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* Combinador de agrupamento (vírgula): mesma regra para vários elementos */
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-bottom: var(--espaco);
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.625rem; }
+h3 { font-size: 1.125rem; margin-top: 2rem; }
+
+p { margin-bottom: var(--espaco); max-width: 65ch; }
+
+/* Foco visível: quem usa teclado enxerga onde está */
+:focus-visible {
+  outline: 0.1875rem solid var(--ouro);
+  outline-offset: 0.125rem;
+}
+
+/* ESTADOS DO LINK, nesta ordem: link, visited, hover, active (LVHA) */
+a:link    { color: var(--verde); }
+a:visited { color: #5b4a8a; }
+a:hover   { text-decoration: underline; }
+a:active  { color: var(--ouro); }
+
+/* TOPO + NAVBAR (Flexbox) */
+.topo {
+  position: sticky;           /* gruda no topo ao rolar */
+  top: 0;
+  z-index: 10;
+  background: var(--branco);
+  border-bottom: 0.0625rem solid var(--linha);
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.75rem var(--espaco);
+}
+.logo, .logo:link, .logo:visited {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--verde);
+  text-decoration: none;
+}
+.menu { display: flex; gap: 0.5rem; }
+/* Combinador descendente: "a" dentro de ".menu" */
+.menu a:link, .menu a:visited {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--texto);
+  text-decoration: none;
+}
+.menu a:hover { background: var(--verde-claro); text-decoration: none; }
+.menu a.ativo { background: var(--verde); color: var(--branco); }
+
+/* Dropdown: o submenu aparece com :hover (e com o teclado, por :focus-within) */
+.dropdown { position: relative; }
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 10rem;
+  background: var(--branco);
+  border: 0.0625rem solid var(--linha);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+.dropdown:hover .submenu,
+.dropdown:focus-within .submenu { display: block; }
+
+/* Botão hambúrguer (3 tracinhos): escondido no desktop */
+.menu-botao {
+  display: none;
+  background: none;
+  border: 0.0625rem solid var(--linha);
+  border-radius: 0.5rem;
+  padding: 0.625rem;
+  cursor: pointer;
+}
+.menu-botao span {
+  display: block;
+  width: 1.5rem;
+  height: 0.125rem;
+  margin: 0.3125rem 0;
+  background: var(--texto);
+}
+
+/* SEÇÕES */
+.secao {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2.5rem var(--espaco);
+  border-bottom: 0.0625rem solid var(--linha);
+  scroll-margin-top: 4rem;    /* o título não fica escondido atrás do topo fixo */
+}
+/* Seletor de ID */
+#dashboard img {
+  border-radius: var(--raio);
+  margin: var(--espaco) 0;
+  width: 100%;
+  max-width: 40rem;
+}
+.lista-recursos { margin-bottom: var(--espaco); }
+.lista-recursos li { padding: 0.25rem 0 0.25rem 1.25rem; position: relative; }
+.lista-recursos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--verde);
+}
+
+/* GRID: colunas automáticas, quebram sozinhas conforme a largura da tela */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--espaco);
+}
+.grade-kpi { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+
+/* CARTÃO (classe reutilizável) com box model explícito: padding, border, margin */
+.cartao {
+  padding: 1.25rem;
+  margin: 0;
+  background: var(--branco);
+  border: 0.0625rem solid var(--linha);
+  border-radius: var(--raio);
+  transition: transform 0.2s;
+}
+.cartao:hover { transform: translateY(-0.25rem); }  /* hover com transform */
+.cartao:first-child { border-top: 0.25rem solid var(--ouro); } /* pseudo-classe estrutural */
+.cartao strong { font-size: 1.75rem; color: var(--verde); }
+.cartao h3 { margin: 0 0 0.25rem; }
+.cartao p { margin-bottom: 0.5rem; }
+
+/* Níveis (classes aplicadas pelo JavaScript) */
+.nivel {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.nivel-craque   { background: var(--ouro); color: #2b1d00; }
+.nivel-destaque { background: var(--verde-claro); color: var(--verde); }
+.nivel-regular  { background: #eceff1; color: var(--suave); }
+
+/* BOTÕES */
+.botao, .cartao button {
+  padding: 0.5rem 1rem;
+  border: 0.0625rem solid var(--verde);
+  border-radius: 0.5rem;
+  background: var(--branco);
+  color: var(--verde);
+  font-weight: 600;
+  cursor: pointer;
+}
+.botao { background: var(--verde); color: var(--branco); }
+.botao:hover, .cartao button:hover { background: var(--verde-claro); color: var(--verde); }
+.cartao button[aria-expanded="true"] { background: var(--verde-claro); }
+.detalhe { margin-top: 0.75rem; color: var(--suave); font-size: 0.9375rem; }
+
+/* FORMULÁRIO E FILTROS */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--espaco); margin-bottom: var(--espaco); }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, select {
+  width: 100%;
+  min-width: 12rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--linha);
+  border-radius: 0.5rem;
+  background: var(--branco);
+}
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--espaco);
+  padding: 1.25rem;
+  margin-bottom: var(--espaco);
+  border: 0.0625rem solid var(--linha);
+  border-radius: var(--raio);
+}
+legend { padding: 0 0.5rem; font-weight: 700; }
+
+/* TABELA */
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--branco); }
+caption { text-align: left; padding: 0.5rem 0; color: var(--suave); }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 0.0625rem solid var(--linha); }
+th { background: var(--verde-claro); }
+tbody tr:nth-child(even) { background: #f8faf9; }
+
+video { width: 100%; max-width: 40rem; border-radius: var(--raio); }
+
+/* GRÁFICO SVG */
+#grafico { width: 100%; max-width: 40rem; background: var(--branco); border: 0.0625rem solid var(--linha); border-radius: var(--raio); }
+.graf-texto { font-size: 0.8125rem; fill: var(--texto); }
+.barra-gol { fill: var(--verde); }
+.barra-ast { fill: var(--ouro); }
+
+.rodape { padding: 1.5rem var(--espaco); text-align: center; color: var(--suave); }
+.rodape p { margin: 0 auto; }
+
+/* CELULAR: telas de até 48rem (768px) */
+@media (max-width: 48rem) {
+  h1 { font-size: 2rem; }
+  .menu-botao { display: block; }
+  .menu {
+    display: none;                 /* menu fechado */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--branco);
+    border-bottom: 0.0625rem solid var(--linha);
+    padding: 0.5rem var(--espaco);
+  }
+  .menu.aberto { display: flex; }  /* classe que o JavaScript liga e desliga */
+  .submenu { display: block; position: static; border: 0; padding-left: 1rem; }
+}
